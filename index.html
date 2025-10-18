@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asserta Coffee - Premium Coffee Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fefaf6;
+            color: #3e2723;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(62, 39, 35, 0.95);
+            padding: 18px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: #f5ebe0;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: #d7a86e;
+            margin-left: 5px;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: #d7a86e;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: #f5ebe0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 16px;
+            padding: 8px 0;
+        }
+        
+        nav ul li a:hover {
+            color: #d7a86e;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #d7a86e;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 160px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.6) 100%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 22px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #d7a86e 0%, #b08968 100%);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 15px rgba(183, 135, 90, 0.4);
+            position: relative;
+            overflow: hidden;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover:before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(183, 135, 90, 0.6);
+        }
+        
+        /* Special Offers */
+        .special-offers {
+            background: linear-gradient(135deg, #8d6e63 0%, #6d4c41 100%);
+            color: white;
+            padding: 70px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .special-offers:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+        }
+        
+        .offer-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .offer-text {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+            padding-right: 30px;
+        }
+        
+        .offer-text h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .offer-text p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .offer-image {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background: url('https://www.patrickmaese.com/wp-content/uploads/2020/09/Hazelnut-Mocha-Latte-blog-1-2-1024x683.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease;
+        }
+        
+        .offer-image:hover {
+            transform: scale(1.03);
+        }
+        
+        /* Coffee Drinks Section */
+        .coffee-drinks {
+            padding: 100px 0;
+            text-align: center;
+            background-color: #fefaf6;
+        }
+        
+        .section-title {
+            font-size: 42px;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+            color: #3e2723;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #d7a86e, #b08968);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            color: #5d4037;
+            opacity: 0.8;
+        }
+        
+        .drinks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .drink-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .drink-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .drink-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+        
+        .drink-card:hover .drink-img {
+            transform: scale(1.05);
+        }
+        
+        .drink-info {
+            padding: 25px;
+            text-align: left;
+        }
+        
+        .drink-info h3 {
+            margin-bottom: 10px;
+            color: #3e2723;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .drink-info p {
+            color: #5d4037;
+            margin-bottom: 20px;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: #d7a86e;
+            font-size: 24px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        /* Coffee Beans Section */
+        .coffee-beans {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(to bottom, #fefaf6 0%, #f5ebe0 100%);
+        }
+        
+        .beans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .bean-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .bean-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .bean-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+        
+        .bean-card:hover .bean-img {
+            transform: scale(1.05);
+        }
+        
+        .bean-info {
+            padding: 25px;
+            text-align: left;
+        }
+        
+        .bean-info h3 {
+            margin-bottom: 10px;
+            color: #3e2723;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .bean-info p {
+            color: #5d4037;
+            margin-bottom: 20px;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+        
+        /* About Section */
+        .about {
+            background: linear-gradient(135deg, #5d4037 0%, #3e2723 100%);
+            color: #f5ebe0;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path fill="%23ffffff" opacity="0.03" d="M0,0 L1000,0 L1000,1000 L0,1000 Z M50,50 L950,50 L950,950 L50,950 Z" /></svg>');
+            background-size: 100px;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 42px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+        
+        .about-image {
+            flex: 1;
+            height: 450px;
+            background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover {
+            transform: scale(1.03);
+        }
+        
+        /* Blog Section */
+        .blog {
+            padding: 100px 0;
+            background-color: #fefaf6;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .blog-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .blog-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+        
+        .blog-card:hover .blog-img {
+            transform: scale(1.05);
+        }
+        
+        .blog-info {
+            padding: 25px;
+            text-align: left;
+        }
+        
+        .blog-info h3 {
+            margin-bottom: 15px;
+            color: #3e2723;
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .blog-info p {
+            color: #5d4037;
+            margin-bottom: 20px;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+        
+        .read-more {
+            color: #d7a86e;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .read-more i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .read-more:hover {
+            color: #b08968;
+        }
+        
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #3e2723 0%, #2c1810 100%);
+            color: #f5ebe0;
+            padding: 80px 0 30px;
+            position: relative;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #d7a86e, #b08968);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            color: #f5ebe0;
+            margin-bottom: 25px;
+            font-size: 20px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: #d7a86e;
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .footer-column p {
+            opacity: 0.8;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #f5ebe0;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            opacity: 0.8;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #d7a86e;
+            opacity: 1;
+        }
+        
+        .footer-column ul li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #f5ebe0;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: #d7a86e;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 15px;
+            opacity: 0.7;
+        }
+        
+        /* Shopping Cart Icon */
+        .cart-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #d7a86e 0%, #b08968 100%);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(183, 135, 90, 0.5);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(183, 135, 90, 0.7);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #e53935;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(229, 57, 53, 0.5);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .about-content {
+                gap: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .hero {
+                padding: 120px 0;
+            }
+            
+            .hero h1 {
+                font-size: 38px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                width: 100%;
+                margin-top: 40px;
+            }
+            
+            .offer-content {
+                flex-direction: column;
+            }
+            
+            .offer-text {
+                text-align: center;
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            
+            .offer-text, .offer-image {
+                margin-bottom: 20px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 14px;
+            }
+            
+            .section-title {
+                font-size: 30px;
+            }
+            
+            .drinks-grid, .beans-grid, .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><i class="fas fa-coffee"></i>Asserta<span>Coffee</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#coffee-drinks">Coffee Drinks</a></li>
+                        <li><a href="#coffee-beans">Coffee Beans</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="shop.html" class="btn">Order Now</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome To Asserta Coffee!</h1>
+                <p>Experience the finest selection of premium coffee drinks and beans, carefully crafted for Filipino coffee lovers.</p>
+                <a href="shop.html" class="btn">Order Your Favorite Drink</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="special-offers">
+        <div class="container">
+            <div class="offer-content">
+                <div class="offer-text">
+                    <h2>Special Offer!</h2>
+                    <p>Get 20% off your first online order. Use code: FIRST20</p>
+                    <a href="shop.html" class="btn">Order Now</a>
+                </div>
+                <div class="offer-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coffee Drinks Section -->
+    <section class="coffee-drinks" id="coffee-drinks">
+        <div class="container">
+            <h2 class="section-title">OUR COFFEE DRINKS</h2>
+            <p class="section-subtitle">Handcrafted with premium ingredients and served with passion</p>
+            <div class="drinks-grid">
+                <div class="drink-card fade-in">
+                    <div class="drink-img" style="background-image: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="drink-info">
+                        <h3>Americano</h3>
+                        <p>Rich espresso shots topped with hot water for a bold, smooth flavor.</p>
+                        <span class="price">₱120</span>
+                        <a href="shop.html" class="btn">Order Now</a>
+                    </div>
+                </div>
+                <div class="drink-card fade-in">
+                    <div class="drink-img" style="background-image: url('https://www.patrickmaese.com/wp-content/uploads/2020/09/Hazelnut-Mocha-Latte-blog-1-2-1024x683.jpg');"></div>
+                    <div class="drink-info">
+                        <h3>Hazelnut Mocha</h3>
+                        <p>Chocolate and hazelnut syrup blended with espresso and steamed milk.</p>
+                        <span class="price">₱150</span>
+                        <a href="shop.html" class="btn">Order Now</a>
+                    </div>
+                </div>
+                <div class="drink-card fade-in">
+                    <div class="drink-img" style="background-image: url('https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="drink-info">
+                        <h3>Caramel Macchiato</h3>
+                        <p>Vanilla syrup, steamed milk, espresso and caramel drizzle.</p>
+                        <span class="price">₱140</span>
+                        <a href="shop.html" class="btn">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coffee Beans Section -->
+    <section class="coffee-beans" id="coffee-beans">
+        <div class="container">
+            <h2 class="section-title">PREMIUM COFFEE BEANS</h2>
+            <p class="section-subtitle">Sourced from the world's finest coffee regions</p>
+            <div class="beans-grid">
+                <div class="bean-card fade-in">
+                    <div class="bean-img" style="background-image: url('https://images.unsplash.com/photo-1587734195503-904fca47e0e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="bean-info">
+                        <h3>Ethiopian Yirgacheffe</h3>
+                        <p>Bright and fruity with notes of blueberry and lemon.</p>
+                        <span class="price">₱650 / 250g</span>
+                        <a href="shop.html" class="btn">Order Now</a>
+                    </div>
+                </div>
+                <div class="bean-card fade-in">
+                    <div class="bean-img" style="background-image: url('https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="bean-info">
+                        <h3>Colombian Supremo</h3>
+                        <p>Well-balanced with caramel sweetness and nutty undertones.</p>
+                        <span class="price">₱580 / 250g</span>
+                        <a href="shop.html" class="btn">Order Now</a>
+                    </div>
+                </div>
+                <div class="bean-card fade-in">
+                    <div class="bean-img" style="background-image: url('https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="bean-info">
+                        <h3>Sumatran Mandheling</h3>
+                        <p>Full-bodied with earthy tones and a spicy finish.</p>
+                        <span class="price">₱720 / 250g</span>
+                        <a href="shop.html" class="btn">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Our Passion</h2>
+                    <p>At Asserta Coffee, we believe that every cup tells a story. Our journey began with a simple passion for discovering the world's most exceptional coffee beans and sharing them with fellow coffee enthusiasts in the Philippines.</p>
+                    <p>We work directly with farmers across the globe to ensure ethical sourcing and sustainable practices. Each batch is carefully roasted to highlight the unique characteristics of the beans, delivering an unforgettable coffee experience.</p>
+                    <a href="#" class="btn" style="margin-top: 20px;">Our Story</a>
+                </div>
+                <div class="about-image fade-in"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <div class="container">
+            <h2 class="section-title">FROM OUR BLOG</h2>
+            <p class="section-subtitle">Discover the world of coffee with our latest articles and tips</p>
+            <div class="blog-grid">
+                <div class="blog-card fade-in">
+                    <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="blog-info">
+                        <h3>The Art of Coffee Roasting</h3>
+                        <p>Discover how different roasting techniques can transform the flavor profile of your favorite beans.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card fade-in">
+                    <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1498804103079-a6351b050096?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="blog-info">
+                        <h3>Sustainable Coffee Farming</h3>
+                        <p>Learn about our commitment to ethical sourcing and supporting coffee-growing communities.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card fade-in">
+                    <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="blog-info">
+                        <h3>Brewing the Perfect Cup</h3>
+                        <p>Master the techniques for brewing coffee that highlights the unique characteristics of each bean.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Asserta Coffee</h3>
+                    <p>Bringing you the world's finest coffee drinks and beans, carefully selected and roasted to perfection for Filipino coffee lovers.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="shop.html"><i class="fas fa-shopping-cart"></i> Order Online</a></li>
+                        <li><a href="#coffee-drinks"><i class="fas fa-coffee"></i> Coffee Drinks</a></li>
+                        <li><a href="#coffee-beans"><i class="fas fa-seedling"></i> Coffee Beans</a></li>
+                        <li><a href="#about"><i class="fas fa-info-circle"></i> About Us</a></li>
+                        <li><a href="#blog"><i class="fas fa-blog"></i> Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Saint John St., Davao City</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> assertacoffe@gmail.com</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +639912294124</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon-Sun: 7:00 AM - 10:00 PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Asserta Coffee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Icon -->
+    <div class="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <div class="cart-count">0</div>
+    </div>
+
+    <script>
+        // Shopping Cart Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartCount = document.querySelector('.cart-count');
+            
+            // Scroll animations
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = () => {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Check on load
+            fadeInOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Add functionality to the navigation links
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href').substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.padding = '12px 0';
+                    header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+                } else {
+                    header.style.padding = '18px 0';
+                    header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
